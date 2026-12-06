@@ -12,7 +12,9 @@ _OPTION_COUNT = 4
 def generate_quiz(text: str) -> list[dict]:
     """Return up to five validated rule-based quiz dictionaries."""
 
-    if not isinstance(text, str) or not text.strip():
+    if not isinstance(text, str):
+        raise TypeError("퀴즈를 만들 텍스트가 아닙니다.")
+    if not text.strip():
         raise ValueError("퀴즈를 만들 텍스트가 없습니다.")
 
     normalized = re.sub(r"\s+", " ", text).strip()
