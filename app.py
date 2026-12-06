@@ -112,13 +112,13 @@ def run_lecture_pipeline(pdf_file: Any) -> dict[str, Any]:
         if not isinstance(summary, str) or not summary.strip():
             raise ValueError("요약 결과가 비어 있습니다.")
         result["summary"] = summary.strip()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - show a user-facing error for plugin failures
         result["summary_error"] = f"AI 요약 중 오류가 발생했습니다: {exc}"
 
     try:
         raw_keywords = extract_keywords(text)
         if not isinstance(raw_keywords, list):
-            raise ValueError("키워드 출력 형식이 올바르지 않습니다.")
+            raise TypeError("키워드 출력 형식이 올바르지 않습니다.")
         cleaned_keywords: list[str] = []
         seen: set[str] = set()
         for kw in raw_keywords:
@@ -131,7 +131,7 @@ def run_lecture_pipeline(pdf_file: Any) -> dict[str, Any]:
             if len(cleaned_keywords) >= 10:
                 break
         result["keywords"] = cleaned_keywords
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - show a user-facing error for plugin failures
         result["keywords_error"] = f"키워드 추출 중 오류가 발생했습니다: {exc}"
 
     try:
@@ -140,7 +140,7 @@ def run_lecture_pipeline(pdf_file: Any) -> dict[str, Any]:
         if raw_quizzes and not validated:
             raise ValueError("생성된 퀴즈 형식이 유효하지 않아 표시할 수 없습니다.")
         result["quizzes"] = validated
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - show a user-facing error for plugin failures
         result["quiz_error"] = f"퀴즈 생성 중 오류가 발생했습니다: {exc}"
 
     return result
@@ -265,7 +265,7 @@ def main() -> None:
                 st.session_state.analysis_result = run_lecture_pipeline(uploaded_file)
             except ValueError as exc:
                 st.session_state.fatal_error = str(exc)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - keep the UI alive on file failures
                 st.session_state.fatal_error = f"PDF 처리 중 예기치 못한 오류가 발생했습니다: {exc}"
 
     if st.session_state.fatal_error:
