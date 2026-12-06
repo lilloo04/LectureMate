@@ -25,7 +25,7 @@ def generate_quiz(text: str) -> list[dict]:
         raise RuntimeError("퀴즈 생성에 실패했습니다.") from exc
 
     if not isinstance(raw_items, list):
-        raise RuntimeError("퀴즈 생성 결과 형식이 올바르지 않습니다.")
+        raise TypeError("퀴즈 생성 결과 형식이 올바르지 않습니다.")
 
     quizzes = []
 
