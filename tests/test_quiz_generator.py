@@ -48,9 +48,9 @@ def test_empty_text_raises_value_error():
             quiz.generate_quiz(text)
 
 
-def test_non_string_input_raises_value_error():
+def test_non_string_input_raises_type_error():
     """Reject input that is not text."""
-    with pytest.raises(ValueError, match="텍스트가 없습니다"):
+    with pytest.raises(TypeError, match="텍스트가 아닙니다"):
         quiz.generate_quiz(None)
 
 
