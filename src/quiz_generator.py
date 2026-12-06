@@ -213,7 +213,7 @@ def _parse_generated_json(generated_text: str) -> list[dict]:
         ) from exc
 
     if not isinstance(result, list):
-        raise RuntimeError("JSON 배열이 아닙니다.")
+        raise TypeError("JSON 배열이 아닙니다.")
 
     return result
 
